@@ -348,6 +348,34 @@ function showAgentTrace(intent,q){
   },3200);
 }
 
+/* ---------- 选品顾问 Agent 工作流 ---------- */
+window.showAdvisorTrace = function(p, q){
+  if(!window.AgentView||!avReady)return;
+  const cand = Advisor.compose(p);
+  AgentView.runFlow([
+    {icon:'①',name:'需求解析 Agent',desc:'从自然语言中抽取肤质/诉求/预算/场景',chips:[{t:'肤质: '+p.skin,cls:'hl'},{t:'诉求: '+p.concerns.join('/'),cls:'g'},{t:'预算: ¥'+p.budget,cls:'a'}]},
+    {icon:'②',name:'用户画像构建',desc:'归一化口语描述为标准选品槽位',chips:[{t:p.gift?'送礼场景':'自用场景',cls:''}]},
+    {icon:'③',name:'知识库候选召回',desc:'商品标签 + 功效成分语义匹配',chips:[{t:'6 SPU 候选',cls:''}]},
+    {icon:'④',name:'搭配推理引擎',desc:'按「精华水→精华→面霜→防晒」角色组合早晚流程',chips:[{t:'早 '+cand.morning.length+' 步 / 晚 '+cand.evening.length+' 步',cls:'g'}]},
+    {icon:'⑤',name:'预算硬约束校验',desc:'超额时移除低分非核心品，保证方案可负担',chips:[{t:'¥'+cand.total+' ≤ ¥'+p.budget,cls:'g'}]},
+    {icon:'⑥',name:'方案生成 + 理由',desc:'输出搭配清单、推荐理由与使用顺序',chips:[{t:'附出处 · 可一键加购',cls:'hl'}]}
+  ]);
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">需求 → 方案 映射 <span class="av-badge">语义理解</span></div>
+      <div class="av-code">{
+  <span class="k">"skin"</span>: <span class="v">"${p.skin}"</span>,
+  <span class="k">"concerns"</span>: [${p.concerns.map(c=>`<span class="v">"${esc(c)}"</span>`).join(', ')}],
+  <span class="k">"budget"</span>: <span class="n">${p.budget}</span>,
+  <span class="k">"routine"</span>: <span class="v">"morning+evening"</span>,
+  <span class="k">"matched_sku"</span>: <span class="n">${cand.items.length}</span>
+}</div>
+      <div style="font-size:10px;color:#64748b;margin-top:8px;line-height:1.6">这不是固定查询——同一套商品库，随需求不同动态组合出不同方案，每个搭配都附带推荐理由。</div>
+    </div>`);
+  },1700);
+};
+
 /* 初始化 */
 renderProducts();renderCart();
 initAgentView();
+if(window.Advisor) window.Advisor.init();
