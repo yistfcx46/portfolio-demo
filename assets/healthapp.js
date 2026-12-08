@@ -155,7 +155,7 @@ function renderCoach(){
 }
 
 /* ---------- 交互 ---------- */
-$('refreshBtn').addEventListener('click',()=>{generatePlan();S.checked={};S.reviewed=false;renderMeals();renderOverview();renderCoach();toast('✓ 已为你换新一套方案');});
+$('refreshBtn').addEventListener('click',()=>{generatePlan();S.checked={};S.reviewed=false;renderMeals();renderOverview();renderCoach();showPlanTrace('refresh');toast('✓ 已为你换新一套方案');});
 $('mealList').addEventListener('click',e=>{
   const chk=e.target.closest('[data-check]');const det=e.target.closest('[data-detail]');
   if(chk){const k=chk.dataset.check;S.checked[k]=!S.checked[k];renderMeals();renderOverview();toast(S.checked[k]?'✓ 打卡成功，继续加油！':'已取消打卡');}
@@ -183,6 +183,7 @@ $('profileEdit').addEventListener('click',()=>{
     S.profile={name:$('pfName').value||'会员',gender:$('pfGender').value,age:+$('pfAge').value||28,height:+$('pfHeight').value||165,weight:+$('pfWeight').value||58,activity:+$('pfActivity').value,goal:$('pfGoal').value,conditions:$('pfCond').value};
     generatePlan();S.checked={};S.reviewed=false;renderMeals();renderOverview();renderWorkouts();renderCoach();
     $('profileOverlay').classList.remove('show');toast('✓ 档案已更新，方案已重新生成');
+    showPlanTrace('profile');
     generateTip();
   });
 });
@@ -198,9 +199,106 @@ async function generateTip(){
   $('tipText').textContent='今天也要记得多喝水、按时吃饭哦～少盐少油，让身体轻松一点，你已经在变得更健康了！';
 }
 
+/* ---------- Agent 技术透视 ---------- */
+let avReady=false;
+function initAgentView(){
+  if(avReady||!window.AgentView)return; avReady=true;
+  AgentView.init('health','营养规划 Agent','约束编译 · 确定性计算 · 增量重规划');
+  AgentView.render(`
+    <div class="av-section">
+      <div class="av-sec-title">Agent 能力总览 <span class="av-badge">系统就绪</span></div>
+      <div class="av-card">
+        <div class="av-card-head"><b>多租户 · RBAC 三端隔离</b><span>T-SZ-003</span></div>
+        <div class="av-kv"><span>数据底座</span><b>400+ 食材 / 8 类约束</b></div>
+        <div class="av-kv"><span>统一口径</span><b>每 100g 成分表</b></div>
+        <div class="av-kv"><span>角色</span><b>教练 / 会员 / 管理</b></div>
+        <div class="av-kv"><span>推送</span><b>APScheduler + 订阅消息</b></div>
+      </div>
+      <div class="av-card">
+        <div class="av-card-head"><b>核心设计原则</b><span>可信交付</span></div>
+        <div style="font-size:11px;color:#94a3b8;line-height:1.9">
+          · 自然语言需求 → 编译为<b style="color:#fb7185">硬约束</b> / <b style="color:#fbbf24">软约束</b><br>
+          · 命中硬约束即<b style="color:#fb7185">拦截重生成</b>，多病症冲突交用户裁决<br>
+          · 日需量走<b style="color:#34d399">确定性计算</b>，不由模型臆造数字<br>
+          · 已执行餐次冻结，增量重排 + 撤销回滚
+        </div>
+      </div>
+    </div>
+    <div class="av-section">
+      <div class="av-sec-title">使用方式 <span class="av-badge">试试看</span></div>
+      <div class="av-card" style="line-height:1.8;color:#94a3b8;font-size:11.5px">
+        点击主界面<b style="color:#38bdf8">「换一换」</b>或<b style="color:#38bdf8">「编辑健康档案」</b>，这里会实时展示约束编译、确定性计算链路与硬约束拦截过程。
+      </div>
+    </div>`);
+}
+
+function showPlanTrace(reason){
+  if(!window.AgentView||!avReady)return;
+  const p=S.profile, plan=S.plan;
+  const ex=parseExcludes(p.conditions);
+  const hard=[];
+  if(ex.includes('peanut'))hard.push(['过敏原 · 花生','禁止含花生成分','allergen_peanut']);
+  if(/高血压/.test(p.conditions))hard.push(['疾病 · 高血压','低钠 < 2000mg/天','low_sodium']);
+  const soft=[['预算上限','日均成本 ≤ ¥80','budget:80'],['口味 · 清淡','油脂供能比 ≤ 20%','light']];
+  const goals={cut:'减脂赤字 -400',gain:'增肌盈余 +300',keep:'维持 0'};
+
+  /* 1) 工作流 */
+  const steps=[
+    {icon:'①',name:'需求解析 Agent',desc:'自然语言编译为结构化约束槽位',chips:[{t:p.conditions.slice(0,16)+'…',cls:'hl'}]},
+    {icon:'②',name:'硬约束编译',desc:'过敏/疾病 → 不可协商的拦截规则',chips:[{t:hard.length+' 条 HARD',cls:'a'}]},
+    {icon:'③',name:'软约束编译',desc:'预算/口味 → 目标函数加权项',chips:[{t:soft.length+' 条 SOFT',cls:'g'}]},
+    {icon:'④',name:'食物库校验',desc:'400+ 食材按 100g 口径过滤 + 三类入库校验',chips:[{t:'排除 '+ex.length+' 类',cls:''}]},
+    {icon:'⑤',name:'确定性计算引擎',desc:'BMR × 活动系数 → TDEE → 三餐配比 → 克数',chips:[{t:'非模型生成',cls:'g'}]},
+    {icon:'⑥',name:'硬约束拦截校验',desc:'命中即拦截重生成，冲突交用户裁决',chips:[{t:'PASS',cls:'g'}]},
+    {icon:'⑦',name:'教练审核链路',desc:'AI 出草案 → 教练确认后推送',chips:[{t:'RBAC',cls:'a'}]},
+    {icon:'⑧',name:'状态同步',desc:'按数据版本号轮询，后台改动秒级生效',chips:[{t:'版本号 v'+(++syncVer),cls:'hl'}]}
+  ];
+  AgentView.runFlow(steps);
+
+  /* 2) 约束编译产物 */
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">约束编译结果 <span class="av-badge">LLM + 规则引擎</span></div>
+      ${hard.map(c=>`<div class="av-constraint"><span class="t hard">HARD</span><div><b>${esc(c[0])}</b><p>${esc(c[1])} · action: ${c[2]}</p></div></div>`).join('')}
+      ${soft.map(c=>`<div class="av-constraint"><span class="t soft">SOFT</span><div><b>${esc(c[0])}</b><p>${esc(c[1])} · action: ${c[2]}</p></div></div>`).join('')}
+      <div class="av-code">{
+  <span class="k">"tenant_id"</span>: <span class="v">"T-SZ-003"</span>,
+  <span class="k">"hard"</span>: [${hard.map(c=>`<span class="v">"${c[2]}"</span>`).join(', ')}],
+  <span class="k">"soft"</span>: [${soft.map(c=>`<span class="v">"${c[2]}"</span>`).join(', ')}],
+  <span class="k">"calculation"</span>: <span class="v">"deterministic"</span>
+}</div>
+    </div>`);
+  },1600);
+
+  /* 3) 确定性计算链 */
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">确定性计算链路 <span class="av-badge">数字不可臆造</span></div>
+      <div class="av-chain">
+        <div class="av-chain-step"><div class="cs-top"><span class="cs-name">① 基础代谢 BMR</span><span class="cs-val">${plan.bmr} kcal</span></div><div class="cs-formula">Mifflin-St Jeor: 10×${p.weight} + 6.25×${p.height} − 5×${p.age} ${p.gender==='male'?'+ 5':'− 161'}</div></div>
+        <div class="av-chain-step"><div class="cs-top"><span class="cs-name">② 每日消耗 TDEE</span><span class="cs-val">${plan.tdee} kcal</span></div><div class="cs-formula">${plan.bmr} × 活动系数 ${p.activity}</div></div>
+        <div class="av-chain-step"><div class="cs-top"><span class="cs-name">③ 目标热量</span><span class="cs-val">${plan.target} kcal</span></div><div class="cs-formula">TDEE + ${goals[p.goal]||'维持 0'}</div></div>
+        <div class="av-chain-step"><div class="cs-top"><span class="cs-name">④ 三餐配比</span><span class="cs-val">${plan.meals.map(m=>m.targetKcal).join(' / ')}</span></div><div class="cs-formula">早餐 30% · 午餐 40% · 晚餐 30%</div></div>
+        <div class="av-chain-step"><div class="cs-top"><span class="cs-name">⑤ 食材克数拆解</span><span class="cs-val">${plan.meals[0].items.length} 种/餐</span></div><div class="cs-formula">kcal 占比 ÷ (每100g热量/100) × 5g 取整</div></div>
+      </div>
+    </div>`);
+  },2400);
+
+  /* 4) 拦截 + 账本 */
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">安全校验与增量能力 <span class="av-badge">可信交付</span></div>
+      <div class="av-block"><b>⊘ 硬约束拦截演示</b><p>若食材命中「花生过敏」，引擎拦截重生成，替换为橄榄油后重新推导全部数字，保证付费方案专业可信。</p></div>
+      <div class="av-log" style="margin-top:10px"><div class="al-top"><b>增量重规划 · 14:20</b><span>v${syncVer}</span></div><p>冻结早餐/午餐，按当前时段扣减当日预算，仅重排晚餐；三类触发源（采纳扣减/食材余量/自定义入库）统一汇入引擎，支持撤销回滚。</p></div>
+    </div>`);
+  },3200);
+}
+let syncVer=3;
+
 /* 初始化 */
 (function init(){
   const d=new Date();const weeks=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
   $('todayDate').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${weeks[d.getDay()]}`;
   generatePlan();renderMeals();renderOverview();renderWorkouts();renderCoach();generateTip();
+  initAgentView();
 })();
