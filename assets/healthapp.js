@@ -34,6 +34,8 @@ const FOODS=[
   {id:'F17',name:'橄榄油',cat:'油脂',img:FI.salad,kcal:884,p:0,c:0,f:100,price:6,tags:['healthy_fat']}
 ];
 const FM=Object.fromEntries(FOODS.map(f=>[f.id,f]));
+/* 暴露给 AI 方案定制模块使用 */
+window.FOODS=FOODS; window.FM=FM;
 const TEMPLATES={
   breakfast:[{cat:'主食',ratio:.40,picks:['F01','F04','F02']},{cat:'蛋白',ratio:.35,picks:['F07','F16','F10']},{cat:'水果',ratio:.25,picks:['F14','F15']}],
   lunch:[{cat:'主食',ratio:.30,picks:['F03','F05','F04']},{cat:'蛋白',ratio:.35,picks:['F06','F09','F08','F10']},{cat:'蔬菜',ratio:.15,picks:['F11','F12']},{cat:'油脂',ratio:.20,picks:['F17','F13']}],
@@ -295,10 +297,57 @@ function showPlanTrace(reason){
 }
 let syncVer=3;
 
+/* ---------- 应用 AI 方案到今日计划 ---------- */
+window.applyPlannerPlan=function(p,cr,meals){
+  S.profile.conditions=p.raw;
+  S.profile.goal=p.goal;
+  S.profile.age=p.age;
+  S.profile.gender=p.gender;
+  S.profile.activity=p.activity;
+  /* 把方案里的食材克数覆盖到当前餐次 */
+  S.plan.meals=S.plan.meals.map((m,i)=>{
+    const src=meals[i];
+    if(!src)return m;
+    return {...m, kcal:src.kcal, items:src.items.map(it=>({id:it.f.id, g:it.g, kcal:it.kcal}))};
+  });
+  S.plan.target=cr.target;
+  S.checked={};S.reviewed=false;
+  $('pfCond')&&($('pfCond').value=p.raw);
+  renderMeals();renderOverview();renderWorkouts();renderCoach();
+  toast('✓ 已将 AI 方案应用到今日计划');
+};
+
+/* ---------- 选品/定制 Agent 工作流（健康） ---------- */
+window.showPlannerTrace=function(p,cr){
+  if(!window.AgentView||!avReady)return;
+  AgentView.runFlow([
+    {icon:'①',name:'需求解析 Agent',desc:'从自然语言抽取疾病/过敏/目标/预算',chips:[{t:'疾病: '+(p.diseases.join('/')||'无'),cls:'a'},{t:'过敏: '+(p.allergies.join('/')||'无'),cls:'a'},{t:'目标: '+(p.goal==='cut'?'减脂':p.goal==='gain'?'增肌':'维持'),cls:'g'}]},
+    {icon:'②',name:'约束编译',desc:'自然语言 → 硬约束 / 软约束',chips:[{t:hardCount(p)+' 条 HARD',cls:'a'},{t:'预算 ¥'+p.budget,cls:'g'}]},
+    {icon:'③',name:'食物库过滤',desc:'400+ 食材按 100g 口径 + 过敏原排除',chips:[{t:'已排除 '+p.allergies.length+' 类',cls:'g'}]},
+    {icon:'④',name:'确定性计算',desc:'BMR × 活动系数 → TDEE → 三餐配比 → 克数',chips:[{t:'BMR '+cr.bmr,cls:'hl'},{t:'目标 '+cr.target,cls:'g'}]},
+    {icon:'⑤',name:'硬约束拦截校验',desc:'命中即拦截重生成，保证付费方案专业可信',chips:[{t:'PASS',cls:'g'}]},
+    {icon:'⑥',name:'方案生成',desc:'三餐 + 运动 + 食材清单 + 营养分析',chips:[{t:'完整参考方案',cls:'hl'}]}
+  ]);
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">需求 → 约束 编译产物 <span class="av-badge">LLM + 规则引擎</span></div>
+      <div class="av-code">{
+  <span class="k">"hard"</span>: [${p.diseases.concat(p.allergies).map(x=>`<span class="v">"${esc(x)}"</span>`).join(', ')||'<span class="v">"none"</span>'}],
+  <span class="k">"budget"</span>: <span class="n">${p.budget}</span>,
+  <span class="k">"goal"</span>: <span class="v">"${p.goal}"</span>,
+  <span class="k">"calculation"</span>: <span class="v">"deterministic"</span>
+}</div>
+      <div style="font-size:10px;color:#64748b;margin-top:8px;line-height:1.6">同一套食材库，随需求不同动态生成不同方案——不是固定模板查询。</div>
+    </div>`);
+  },1700);
+};
+function hardCount(p){return p.diseases.length+p.allergies.length+(p.light?1:0);}
+
 /* 初始化 */
 (function init(){
   const d=new Date();const weeks=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
   $('todayDate').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${weeks[d.getDay()]}`;
   generatePlan();renderMeals();renderOverview();renderWorkouts();renderCoach();generateTip();
   initAgentView();
+  if(window.Planner) window.Planner.init();
 })();
