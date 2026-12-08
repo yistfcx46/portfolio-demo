@@ -1,0 +1,158 @@
+/* ========== 健康管家 App ========== */
+:root{--green:#059669;--green-2:#10b981;--green-soft:#ecfdf5;--ink:#1f2937;--muted:#6b7280;--line:#f0f0f2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7faf8;color:var(--ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:70px}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit;outline:none;border:none;background:none;cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block}
+.mono{font-family:Consolas,Monaco,monospace}
+
+/* 顶部 */
+.app-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.app-inner{max-width:1080px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:30px}
+.app-logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:750;color:#065f46;letter-spacing:.3px;flex:none}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#34d399,#059669);color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 3px 10px rgba(5,150,105,.22)}
+.app-date{font-size:12.5px;color:#9ca3af;flex:1}
+.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+.coach-entry{font-size:12.5px;color:var(--green);background:var(--green-soft);padding:7px 14px;border-radius:18px;font-weight:650;transition:.2s}
+.coach-entry:hover{background:#d1fae5}
+.user-chip{display:flex;align-items:center;gap:8px;cursor:pointer}
+.uc-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#a7f3d0,#34d399);color:#065f46;display:grid;place-items:center;font-size:13px;font-weight:700}
+.uc-name{font-size:13px;font-weight:600}
+
+/* 主体 */
+.app-main{max-width:1080px;margin:0 auto;padding:30px 28px 50px}
+
+/* 问候 */
+.greeting{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;gap:20px}
+.greeting h1{font-size:27px;font-weight:750;letter-spacing:-.6px;margin-bottom:5px}
+.greeting h1 .wave{font-size:22px}
+.greeting p{font-size:13px;color:#9ca3af}
+.profile-edit{font-size:12px;color:var(--green);background:#fff;border:1px solid #d1fae5;padding:8px 14px;border-radius:18px;white-space:nowrap;transition:.2s}
+.profile-edit:hover{background:var(--green-soft)}
+
+/* 健康概览 */
+.health-overview{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-bottom:36px}
+.overview-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.025)}
+.overview-card.primary{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border-color:#d1fae5}
+.oc-top{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.oc-icon{width:30px;height:30px;border-radius:9px;background:#d1fae5;color:#059669;display:grid;place-items:center;font-size:15px}
+.oc-label{font-size:12px;color:#6b7280;font-weight:600}
+.oc-value{display:flex;align-items:baseline;gap:4px;margin-bottom:10px}
+.oc-value b{font-size:32px;font-weight:800;letter-spacing:-1px;color:#065f46;line-height:1}
+.oc-value small{font-size:12px;color:#9ca3af}
+.oc-progress-bar{height:7px;background:#d1fae5;border-radius:6px;overflow:hidden;margin-bottom:7px}
+.oc-progress-bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#059669);border-radius:6px;transition:width .6s ease}
+.oc-progress span,.oc-sub{font-size:10.5px;color:#9ca3af}
+
+/* 区块 */
+.plan-section{margin-bottom:36px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;gap:16px}
+.section-head h2{font-size:19px;font-weight:750;letter-spacing:-.3px;margin-bottom:3px}
+.section-head p{font-size:12px;color:#9ca3af}
+.refresh-btn{font-size:12px;color:var(--green);background:#fff;border:1px solid #d1fae5;padding:7px 14px;border-radius:18px;font-weight:600;white-space:nowrap;transition:.2s}
+.refresh-btn:hover{background:var(--green-soft)}
+.tag-green{font-size:11px;color:var(--green);background:var(--green-soft);padding:4px 10px;border-radius:12px;font-weight:650;white-space:nowrap}
+
+/* 三餐卡片 */
+.meal-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.meal-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.025);transition:.25s}
+.meal-card:hover{box-shadow:0 10px 28px rgba(0,0,0,.07);transform:translateY(-2px)}
+.mc-header{height:140px;position:relative;overflow:hidden}
+.mc-header img{width:100%;height:100%;object-fit:cover}
+.mc-header::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 60%)}
+.mc-time{position:absolute;top:12px;left:12px;z-index:1;background:rgba(255,255,255,.94);padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;color:#374151}
+.mc-name{position:absolute;bottom:12px;left:14px;z-index:1;color:#fff;font-size:17px;font-weight:750;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.mc-kcal{position:absolute;bottom:12px;right:14px;z-index:1;color:#fff;font-size:12px;font-weight:650;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.mc-body{padding:14px}
+.mc-foods{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.mf-item{display:flex;align-items:center;gap:8px;font-size:12px}
+.mf-dot{width:6px;height:6px;border-radius:50%;background:#34d399;flex:none}
+.mf-name{flex:1;color:#374151}
+.mf-g{color:#059669;font-weight:650}
+.mc-foot{display:flex;gap:8px}
+.mc-btn{flex:1;padding:8px;border-radius:8px;font-size:12px;font-weight:650;transition:.2s}
+.mc-check{background:var(--green-soft);color:var(--green)}
+.mc-check:hover{background:#d1fae5}
+.mc-check.done{background:var(--green);color:#fff}
+.mc-detail{background:#f9fafb;color:#6b7280;flex:0 0 auto;padding:8px 12px}
+
+/* 运动 */
+.workout-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.workout-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;transition:.25s;cursor:pointer}
+.workout-card:hover{border-color:#a7f3d0;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.wo-icon{width:44px;height:44px;border-radius:12px;background:#eff6ff;color:#3b82f6;display:grid;place-items:center;font-size:20px;flex:none}
+.wo-info{flex:1;min-width:0}
+.wo-info b{font-size:13px;display:block;margin-bottom:2px}
+.wo-info span{font-size:11px;color:#9ca3af}
+.wo-dur{font-size:11.5px;color:#3b82f6;font-weight:650;white-space:nowrap}
+
+/* 健康提示 */
+.tip-card{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#fffbeb,#fff7ed);border:1px solid #fed7aa;border-radius:14px;padding:18px 20px}
+.tip-icon{width:36px;height:36px;border-radius:10px;background:#fef3c7;color:#d97706;display:grid;place-items:center;font-size:18px;flex:none}
+.tip-card b{font-size:13px;color:#92400e}
+.tip-card p{font-size:12.5px;color:#b45309;line-height:1.8;margin-top:3px}
+
+/* 底部导航 */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:62px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:60px;z-index:100}
+.bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#9ca3af;min-width:44px;transition:.2s}
+.bottom-nav button span{font-size:19px;line-height:1}
+.bottom-nav button.active{color:var(--green);font-weight:650}
+
+/* 教练工作台 */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;opacity:0;pointer-events:none;transition:.3s}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.coach-drawer{position:fixed;right:-440px;top:0;bottom:0;width:420px;background:#fff;z-index:201;box-shadow:-10px 0 40px rgba(0,0,0,.1);display:flex;flex-direction:column;transition:right .35s cubic-bezier(.2,.8,.2,1)}
+.coach-drawer.open{right:0}
+.cd-head{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 24px;border-bottom:1px solid var(--line)}
+.cd-head h2{font-size:18px;font-weight:750}
+.cd-head p{font-size:11.5px;color:#9ca3af;margin-top:3px}
+.cd-head button{font-size:24px;color:#cbd5e1;line-height:1}
+.cd-body{flex:1;overflow-y:auto;padding:18px 24px}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px;transition:.2s}
+.review-item:hover{border-color:#a7f3d0}
+.ri-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ri-avatar{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#a7f3d0,#34d399);color:#065f46;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.ri-info{flex:1}
+.ri-info b{font-size:13px;display:block}
+.ri-info span{font-size:10.5px;color:#9ca3af}
+.ri-status{font-size:10px;padding:3px 8px;border-radius:10px;font-weight:650}
+.ri-status.wait{background:#fffbeb;color:#d97706}
+.ri-status.done{background:var(--green-soft);color:var(--green)}
+.ri-summary{background:#f9fafb;border-radius:8px;padding:10px 12px;font-size:11.5px;color:#6b7280;line-height:1.7;margin-bottom:12px}
+.ri-actions{display:flex;gap:8px}
+.ri-actions button{flex:1;padding:8px;border-radius:8px;font-size:11.5px;font-weight:650}
+.ri-approve{background:var(--green);color:#fff}
+.ri-approve:hover{background:#047857}
+.ri-reject{background:#f3f4f6;color:#6b7280}
+
+/* 弹窗 */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal-overlay.show{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.profile-modal{background:#fff;border-radius:18px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.pm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.pm-head h2{font-size:19px;font-weight:750}
+.pm-head button{font-size:24px;color:#cbd5e1}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.form-row.three{grid-template-columns:repeat(3,1fr)}
+.form-row label,.full-label{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#6b7280;font-weight:600}
+.form-row input,.form-row select,.full-label textarea{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;background:#fafafa;transition:.2s;width:100%}
+.form-row input:focus,.form-row select:focus,.full-label textarea:focus{border-color:#6ee7b7;background:#fff;box-shadow:0 0 0 3px rgba(16,185,129,.1)}
+.full-label textarea{resize:vertical;line-height:1.7;margin-top:14px}
+.pm-actions{display:flex;gap:10px;margin-top:22px}
+.pm-actions button{flex:1;padding:12px;border-radius:10px;font-size:13.5px;font-weight:650}
+.pm-save{background:var(--green);color:#fff}
+.pm-cancel{background:#f3f4f6;color:#6b7280}
+
+/* 轻提示 */
+#_toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 18px;border-radius:8px;font-size:12.5px;z-index:9999;opacity:0;transition:.3s;pointer-events:none}
+
+@media(max-width:900px){
+  .health-overview{grid-template-columns:1fr}
+  .meal-list,.workout-list{grid-template-columns:1fr}
+  .greeting{flex-direction:column}
+  .app-date{display:none}
+  .bottom-nav{gap:30px}
+  .coach-drawer{width:100%}
+}
