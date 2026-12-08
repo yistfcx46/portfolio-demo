@@ -70,7 +70,37 @@ document.querySelectorAll('.cat-item').forEach(b=>b.addEventListener('click',()=
   document.querySelectorAll('.cat-item').forEach(x=>x.classList.remove('active'));b.classList.add('active');curCat=b.dataset.cat;renderProducts();
 }));
 $('searchInput').addEventListener('input',e=>{curSearch=e.target.value;renderProducts();});
-$('heroBtn').addEventListener('click',()=>$('products').scrollIntoView({behavior:'smooth'}));
+/* ---------- 首页轮播 ---------- */
+(function initHeroCarousel(){
+  const banner=$('heroBanner');
+  if(!banner)return;
+  const slides=banner.querySelectorAll('.hero-slide');
+  const dots=banner.querySelectorAll('.dot');
+  if(!slides.length||!dots.length)return;
+  let cur=0, timer=null;
+  const DURATION=4500;
+  function go(i){
+    cur=(i+slides.length)%slides.length;
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    dots.forEach((d,k)=>d.classList.toggle('active',k===cur));
+  }
+  function next(){go(cur+1);}
+  function prev(){go(cur-1);}
+  function start(){stop();timer=setInterval(next,DURATION);}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  dots.forEach(d=>d.addEventListener('click',()=>{go(+d.dataset.index);start();}));
+  banner.querySelector('.hero-next').addEventListener('click',()=>{next();start();});
+  banner.querySelector('.hero-prev').addEventListener('click',()=>{prev();start();});
+  banner.addEventListener('mouseenter',stop);
+  banner.addEventListener('mouseleave',start);
+  document.addEventListener('visibilitychange',()=>{document.hidden?stop():start();});
+  start();
+})();
+/* 轮播内按钮：滚动到商品区 / 打开 AI 选品 */
+document.addEventListener('click',e=>{
+  const shop=e.target.closest('[data-scroll-shop]');
+  if(shop){$('products').scrollIntoView({behavior:'smooth'});}
+});
 document.querySelectorAll('.sort-tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.sort-tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
 }));
