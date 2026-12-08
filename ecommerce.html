@@ -37,24 +37,69 @@
 </header>
 
 <!-- 轮播横幅 -->
-<section class="hero-banner">
+<section class="hero-banner" id="heroBanner">
   <div class="hero-inner">
-    <div class="hero-copy">
-      <span class="hero-tag">✦ AI 智能选品 · 2026 全新上线</span>
-      <h1>说出你的肌肤困扰<br><span style="background:linear-gradient(100deg,#e11d48,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent">AI 为你搭配整套方案</span></h1>
-      <p>不用再逐件挑选——描述肤质、诉求和预算，AI 顾问即刻生成一套从洁面到防晒的完整搭配，并说明为什么这样配。</p>
-      <div class="hero-actions">
-        <button class="hero-btn" id="advisorHeroBtn">✦ 让 AI 帮我选 <span>→</span></button>
-        <button class="hero-btn-secondary" id="heroBtn">先逛逛商品</button>
+
+    <!-- Slide 1 -->
+    <div class="hero-slide active" data-slide="0">
+      <div class="hero-copy">
+        <span class="hero-tag">✦ AI 智能选品 · 2026 全新上线</span>
+        <h1>说出你的肌肤困扰<br><span class="hero-gradient">AI 为你搭配整套方案</span></h1>
+        <p>不用再逐件挑选——描述肤质、诉求和预算，AI 顾问即刻生成一套从洁面到防晒的完整搭配，并说明为什么这样配。</p>
+        <div class="hero-actions">
+          <button class="hero-btn" data-advisor-open>✦ 让 AI 帮我选 <span>→</span></button>
+          <button class="hero-btn-secondary" data-scroll-shop>先逛逛商品</button>
+        </div>
+        <div class="hero-example">试试这样说：「我是油皮，想抗老提亮，预算 1500 左右」</div>
       </div>
-      <div class="hero-example">试试这样说：「我是油皮，想抗老提亮，预算 1500 左右」</div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000&q=85" alt="美妆产品">
+        <div class="hero-visual-deco"></div>
+      </div>
     </div>
-    <div class="hero-visual">
-      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000&q=85" alt="美妆产品">
-      <div class="hero-visual-deco"></div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide" data-slide="1">
+      <div class="hero-copy">
+        <span class="hero-tag">MEMBER EXCLUSIVE · 会员专享</span>
+        <h1>全场满 300 减 50<br><span class="hero-gradient">满 600 立减 120</span></h1>
+        <p>会员券可叠加使用，新客首单再立减 20 元。精致护肤不必将就，把预算花在真正适合你的好物上。</p>
+        <div class="hero-actions">
+          <button class="hero-btn" data-scroll-shop>立即选购 <span>→</span></button>
+        </div>
+        <div class="hero-example">Activity price · 优惠与无理由退货可同时享受</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=1000&q=85" alt="护肤精华">
+        <div class="hero-visual-deco"></div>
+      </div>
     </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide" data-slide="2">
+      <div class="hero-copy">
+        <span class="hero-tag">CURATED SELECTION · 严选好物</span>
+        <h1>每一件都为你<br><span class="hero-gradient">精挑细选</span></h1>
+        <p>6 款人气单品，正品保障、7 天无忧退、14 点前下单当日发。从精华到防晒，一站式配齐你的护肤流程。</p>
+        <div class="hero-actions">
+          <button class="hero-btn" data-scroll-shop>看看精选 <span>→</span></button>
+        </div>
+        <div class="hero-example">正品保障 · 假一赔十 · 专属客服 1 对 1</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=1000&q=85" alt="口红彩妆">
+        <div class="hero-visual-deco"></div>
+      </div>
+    </div>
+
   </div>
-  <div class="hero-dots"><span class="active"></span><span></span><span></span></div>
+  <button class="hero-arrow hero-prev" aria-label="上一张">‹</button>
+  <button class="hero-arrow hero-next" aria-label="下一张">›</button>
+  <div class="hero-dots">
+    <button class="dot active" data-index="0" aria-label="第1张"></button>
+    <button class="dot" data-index="1" aria-label="第2张"></button>
+    <button class="dot" data-index="2" aria-label="第3张"></button>
+  </div>
 </section>
 
 <!-- 分类快捷入口 -->
