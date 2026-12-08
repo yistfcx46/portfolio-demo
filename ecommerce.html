@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>妆颜 COSMETICS · 美妆商城</title>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/mall.css">
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="mall-header">
+  <div class="header-inner">
+    <a href="index.html" class="mall-logo">
+      <span class="logo-mark">妆</span>
+      <span class="logo-text">妆颜<small>COSMETICS</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#" class="active">首页</a>
+      <a href="#products">全部商品</a>
+      <a href="#">新品上市</a>
+      <a href="#">会员专享</a>
+    </nav>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="搜索心仪好物..." id="searchInput">
+        <button class="search-btn" id="searchBtn">⌕</button>
+      </div>
+      <button class="cart-trigger" id="cartTrigger">
+        <span class="cart-icon">🛍</span><span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <div class="user-avatar" title="会员中心">林</div>
+    </div>
+  </div>
+</header>
+
+<!-- 轮播横幅 -->
+<section class="hero-banner">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-tag">NEW ARRIVAL · 2026 秋冬</span>
+      <h1>焕新肌肤<br>遇见更好的自己</h1>
+      <p>会员专享 · 全场满 300 减 50，满 600 减 120</p>
+      <button class="hero-btn" id="heroBtn">立即选购 <span>→</span></button>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000&q=85" alt="美妆产品">
+      <div class="hero-visual-deco"></div>
+    </div>
+  </div>
+  <div class="hero-dots"><span class="active"></span><span></span><span></span></div>
+</section>
+
+<!-- 分类快捷入口 -->
+<section class="category-bar">
+  <div class="cat-list">
+    <button class="cat-item active" data-cat="all"><span class="cat-icon">✦</span> 全部好物</button>
+    <button class="cat-item" data-cat="精华"><span class="cat-icon">◈</span> 精华</button>
+    <button class="cat-item" data-cat="面霜"><span class="cat-icon">❋</span> 面霜</button>
+    <button class="cat-item" data-cat="防晒"><span class="cat-icon">☀</span> 防晒</button>
+    <button class="cat-item" data-cat="彩妆"><span class="cat-icon">✿</span> 彩妆</button>
+    <button class="cat-item" data-cat="精华水"><span class="cat-icon">◇</span> 精华水</button>
+  </div>
+</section>
+
+<!-- 商品列表 -->
+<main class="mall-main" id="products">
+  <div class="section-heading">
+    <div><h2>为你推荐</h2><span>甄选好物，只为特别的你</span></div>
+    <div class="sort-tabs"><button class="active">综合</button><button>销量</button><button>价格</button></div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</main>
+
+<!-- 服务保障 -->
+<section class="service-bar">
+  <div class="service-item"><span>✓</span><div><b>正品保障</b><small>官方授权 假一赔十</small></div></div>
+  <div class="service-item"><span>↩</span><div><b>7天无忧退</b><small>拆封可退 安心选购</small></div></div>
+  <div class="service-item"><span>⚡</span><div><b>极速发货</b><small>14点前下单当日发</small></div></div>
+  <div class="service-item"><span>♡</span><div><b>专属客服</b><small>1对1 美妆顾问</small></div></div>
+</section>
+
+<footer class="mall-footer">妆颜 COSMETICS · 让美更简单 · 会员热線 400-800-2026</footer>
+
+<!-- 悬浮客服 -->
+<div class="chat-widget">
+  <button class="chat-fab" id="chatFab">
+    <span class="fab-icon">💬</span>
+    <span class="fab-text">在线咨询</span>
+    <span class="fab-dot"></span>
+  </button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-panel-head">
+      <div class="cp-avatar">妆</div>
+      <div class="cp-info"><b>小妆 · 美妆顾问</b><span><i></i> 在线服务中</span></div>
+      <button class="cp-close" id="chatClose">×</button>
+    </div>
+    <div class="chat-panel-body" id="chatBody">
+      <div class="day-divider"><span>今天</span></div>
+      <div class="msg bot">
+        <div class="cp-avatar sm">妆</div>
+        <div class="msg-content">
+          <div class="msg-bubble">你好呀～我是你的专属美妆顾问 <b>小妆</b> 💕<br>关于商品、价格、售后、订单，都可以直接问我哦～</div>
+        </div>
+      </div>
+    </div>
+    <div class="quick-asks" id="quickAsks">
+      <button>小棕瓶50ml和100ml哪个好？</button>
+      <button>拆封后能退货吗？</button>
+      <button>订单发货了吗？</button>
+    </div>
+    <div class="chat-panel-input">
+      <input type="text" id="chatInput" placeholder="输入你的问题，回车发送...">
+      <button id="chatSend">发送</button>
+    </div>
+  </div>
+</div>
+
+<!-- 购物车抽屉 -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head"><h2>我的购物车</h2><button id="cartClose">×</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="cart-total">合计：<b id="cartTotal">¥0</b><small id="cartSaving"></small></div>
+    <button class="checkout-btn" id="checkoutBtn">去结算</button>
+  </div>
+</div>
+
+<!-- 结算确认弹窗 -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="checkout-modal" id="checkoutModal"></div>
+</div>
+
+<!-- 商品详情弹窗 -->
+<div class="modal-overlay" id="detailOverlay">
+  <div class="detail-modal" id="detailModal"></div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/llm.js"></script>
+<script src="assets/mall.js"></script>
+</body>
+</html>
