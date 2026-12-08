@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健康管家 · 你的专属健康伙伴</title>
+<link rel="stylesheet" href="assets/healthapp.css">
+</head>
+<body>
+
+<!-- 顶部 -->
+<header class="app-header">
+  <div class="app-inner">
+    <a href="index.html" class="app-logo"><span class="logo-mark">✚</span> 健康管家</a>
+    <div class="app-date" id="todayDate">2026年12月8日 星期一</div>
+    <div class="header-actions">
+      <button class="coach-entry" id="coachEntry">教练工作台</button>
+      <div class="user-chip" id="userChip"><span class="uc-avatar">林</span><span class="uc-name">林小满</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- 主体 -->
+<main class="app-main">
+
+  <!-- 问候 -->
+  <div class="greeting">
+    <div>
+      <h1>早上好，林小满 <span class="wave">☀️</span></h1>
+      <p>今天也要好好照顾自己哦，你已经在变更好的路上了 💪</p>
+    </div>
+    <button class="profile-edit" id="profileEdit">编辑健康档案</button>
+  </div>
+
+  <!-- 健康概览 -->
+  <div class="health-overview">
+    <div class="overview-card primary">
+      <div class="oc-top"><span class="oc-icon">🔥</span><span class="oc-label">今日热量目标</span></div>
+      <div class="oc-value"><b id="targetKcal">1400</b><small>kcal</small></div>
+      <div class="oc-progress"><div class="oc-progress-bar"><i id="progressBar" style="width:0%"></i></div><span id="progressText">已摄入 0 kcal</span></div>
+    </div>
+    <div class="overview-card">
+      <div class="oc-top"><span class="oc-icon" style="background:#fef3c7;color:#d97706">🍽</span><span class="oc-label">已摄入</span></div>
+      <div class="oc-value"><b id="eatenKcal">0</b><small>kcal</small></div>
+      <div class="oc-sub">三餐打卡后自动更新</div>
+    </div>
+    <div class="overview-card">
+      <div class="oc-top"><span class="oc-icon" style="background:#dbeafe;color:#2563eb">🏃</span><span class="oc-label">运动消耗</span></div>
+      <div class="oc-value"><b>320</b><small>kcal</small></div>
+      <div class="oc-sub">今日运动计划待完成</div>
+    </div>
+  </div>
+
+  <!-- 今日饮食 -->
+  <section class="plan-section">
+    <div class="section-head">
+      <div><h2>今日饮食计划</h2><p>营养师为你搭配的三餐，点击「打卡」记录用餐</p></div>
+      <button class="refresh-btn" id="refreshBtn">⟳ 换一换</button>
+    </div>
+    <div class="meal-list" id="mealList"></div>
+  </section>
+
+  <!-- 运动计划 -->
+  <section class="plan-section">
+    <div class="section-head"><div><h2>今日运动</h2><p>循序渐进，让运动成为习惯</p></div><span class="tag-green">已完成 0/3</span></div>
+    <div class="workout-list" id="workoutList"></div>
+  </section>
+
+  <!-- 健康提示（LLM 生成） -->
+  <section class="tip-card" id="tipCard">
+    <div class="tip-icon">💡</div>
+    <div><b>今日健康小贴士</b><p id="tipText">正在为你生成专属建议...</p></div>
+  </section>
+
+</main>
+
+<!-- 底部导航 -->
+<nav class="bottom-nav">
+  <button class="active"><span>🏠</span>首页</button>
+  <button><span>📋</span>方案</button>
+  <button><span>✓</span>打卡</button>
+  <button><span>👤</span>我的</button>
+</nav>
+
+<!-- 教练工作台抽屉 -->
+<div class="drawer-overlay" id="coachOverlay"></div>
+<aside class="coach-drawer" id="coachDrawer">
+  <div class="cd-head"><div><h2>教练工作台</h2><p>审核会员方案，确认后推送</p></div><button id="coachClose">×</button></div>
+  <div class="cd-body" id="coachBody"></div>
+</aside>
+
+<!-- 健康档案弹窗 -->
+<div class="modal-overlay" id="profileOverlay">
+  <div class="profile-modal" id="profileModal"></div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/llm.js"></script>
+<script src="assets/healthapp.js"></script>
+</body>
+</html>
