@@ -39,29 +39,53 @@
     return {bmr,tdee,target,protein:Math.round(w*(p.goal==='cut'?2:p.goal==='gain'?1.8:1.5))};
   }
 
-  /* 构造方案（复用 healthapp 的 FOODS 与餐次模板，若不可用则用内置简化数据） */
+  /* 构造方案（复用 healthapp 的 FOODS；按疾病/目标约束打分选食材） */
   function buildPlan(p, calcR){
-    const F = window.FOODS;
-    if(!F){ return null; }
-    const FM=window.FM;
+    const F=window.FOODS, FM=window.FM;
+    if(!F||!FM) return null;
     const excluded=f=>{
       if(p.allergies.includes('花生')&&f.tags.includes('allergen_peanut'))return true;
+      if(p.allergies.includes('坚果')&&f.tags.includes('allergen_nut'))return true;
       if(p.allergies.includes('乳糖')&&f.tags.includes('dairy'))return true;
+      if(p.allergies.includes('海鲜')&&(f.id==='F08'||f.id==='F09'))return true;
+      if(f.tags.includes('high_gi')&&p.diseases.includes('糖尿病'))return true;
+      if(f.tags.includes('high_purine')&&p.diseases.includes('痛风'))return true;
       return false;
     };
-    const T={
-      breakfast:[{r:.4,p:['F01','F04','F02']},{r:.35,p:['F07','F16','F10']},{r:.25,p:['F14','F15']}],
-      lunch:[{r:.3,p:['F03','F05','F04']},{r:.35,p:['F06','F09','F08','F10']},{r:.15,p:['F11','F12']},{r:.2,p:['F17','F13']}],
-      dinner:[{r:.25,p:['F03','F05','F04']},{r:.4,p:['F09','F06','F10','F08']},{r:.2,p:['F11','F12']},{r:.15,p:['F17','F13']}]
+    const score=f=>{
+      let s=0;
+      if(p.goal==='cut'){ if(f.tags.includes('low_fat'))s+=3; if(f.tags.includes('high_protein'))s+=2; if(f.tags.includes('low_cal'))s+=2; }
+      else if(p.goal==='gain'){ if(f.tags.includes('high_protein'))s+=3; if(f.kcal>=150)s+=2; }
+      else { if(f.tags.includes('wholegrain'))s+=1; }
+      if(p.diseases.includes('高血压')){ if(f.tags.includes('low_sodium'))s+=4; if(f.tags.includes('high_fiber'))s+=2; }
+      if(p.diseases.includes('糖尿病')){ if(f.tags.includes('low_gi'))s+=5; }
+      if(p.diseases.includes('痛风')){ if(f.tags.includes('low_purine'))s+=5; }
+      if(p.light){ if(f.tags.includes('low_fat'))s+=2; }
+      return s;
     };
-    const meta=[{k:'breakfast',n:'早餐',t:'08:00',img:F[0]?F[0].img:''},{k:'lunch',n:'午餐',t:'12:30',img:''},{k:'dinner',n:'晚餐',t:'18:30',img:''}];
+    const byCat={};
+    F.forEach(f=>{ (byCat[f.cat]=byCat[f.cat]||[]).push(f); });
+    const pick=(cat,seed)=>{
+      const avail=(byCat[cat]||[]).filter(f=>!excluded(f));
+      if(!avail.length)return null;
+      const ranked=avail.map(x=>({x,sc:score(x)})).sort((a,b)=>b.sc-a.sc);
+      const top=ranked[0].sc;
+      const tied=ranked.filter(r=>r.sc===top);
+      return tied[seed % tied.length].x;
+    };
+    const roles={
+      breakfast:[{cat:'主食',r:.4},{cat:'蛋白',r:.35},{cat:'水果',r:.25}],
+      lunch:[{cat:'主食',r:.30},{cat:'蛋白',r:.35},{cat:'蔬菜',r:.15},{cat:'油脂',r:.20}],
+      dinner:[{cat:'主食',r:.25},{cat:'蛋白',r:.40},{cat:'蔬菜',r:.20},{cat:'油脂',r:.15}]
+    };
+    const meta=[{k:'breakfast',n:'早餐',t:'08:00',img:F[0].img},{k:'lunch',n:'午餐',t:'12:30',img:F[10].img},{k:'dinner',n:'晚餐',t:'18:30',img:F[11].img}];
+    let seed=p.goal==='cut'?1:p.goal==='gain'?2:0;
     const meals=meta.map((m,i)=>{
       const kcal=Math.round(calcR.target*[.3,.4,.3][i]);
       const items=[];
-      T[m.k].forEach(slot=>{
-        const id=slot.p.find(x=>!excluded(FM[x]));
-        if(!id)return;
-        const f=FM[id];
+      roles[m.k].forEach(slot=>{
+        const f=pick(slot.cat,seed++);
+        if(!f)return;
         let g=Math.round(kcal*slot.r/(f.kcal/100)/5)*5;
         g=Math.max(30,g);
         items.push({f, g, kcal:Math.round(f.kcal*g/100), cost:+(f.price*g/100).toFixed(1)});
