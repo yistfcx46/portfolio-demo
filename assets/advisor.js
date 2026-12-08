@@ -168,7 +168,7 @@
   }
 
   function init(){
-    $('advisorHeroBtn').addEventListener('click', open);
+    document.querySelectorAll('[data-advisor-open]').forEach(b=>b.addEventListener('click',open));
     $('advisorClose').addEventListener('click', close);
     $('advisorOverlay').addEventListener('click', close);
     $('advisorSend').addEventListener('click', ()=>ask());
