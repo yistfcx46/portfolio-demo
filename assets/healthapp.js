@@ -15,23 +15,23 @@ const FI={
   salad:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80'
 };
 const FOODS=[
-  {id:'F01',name:'燕麦片',cat:'主食',img:FI.oat,kcal:389,p:16.9,c:66,f:6.9,price:1.2,tags:['wholegrain','low_gi']},
-  {id:'F02',name:'全麦面包',cat:'主食',img:FI.grain,kcal:247,p:13,c:41,f:4.2,price:2.5,tags:['wholegrain']},
-  {id:'F03',name:'糙米饭',cat:'主食',img:FI.grain,kcal:111,p:2.6,c:23,f:0.9,price:0.8,tags:['wholegrain','low_gi']},
-  {id:'F04',name:'红薯',cat:'主食',img:FI.salad,kcal:86,p:1.6,c:20,f:0.1,price:0.6,tags:['low_fat']},
-  {id:'F05',name:'藜麦',cat:'主食',img:FI.grain,kcal:120,p:4.4,c:21.3,f:1.9,price:3.0,tags:['wholegrain','high_protein']},
-  {id:'F06',name:'鸡胸肉',cat:'蛋白',img:FI.chicken,kcal:165,p:31,c:0,f:3.6,price:3.5,tags:['high_protein','animal']},
-  {id:'F07',name:'鸡蛋',cat:'蛋白',img:FI.egg,kcal:143,p:12.6,c:0.7,f:9.5,price:1.8,tags:['high_protein','animal']},
-  {id:'F08',name:'三文鱼',cat:'蛋白',img:FI.fish,kcal:208,p:20,c:0,f:13,price:12,tags:['high_protein','animal']},
-  {id:'F09',name:'虾仁',cat:'蛋白',img:FI.salad,kcal:99,p:24,c:0.2,f:0.3,price:8,tags:['high_protein','animal']},
-  {id:'F10',name:'北豆腐',cat:'蛋白',img:FI.salad,kcal:76,p:8,c:1.9,f:4.8,price:0.8,tags:['high_protein','vegetarian']},
-  {id:'F11',name:'西兰花',cat:'蔬菜',img:FI.veg,kcal:34,p:2.8,c:7,f:0.4,price:1.5,tags:['low_cal']},
-  {id:'F12',name:'菠菜',cat:'蔬菜',img:FI.salad,kcal:23,p:2.9,c:3.6,f:0.4,price:1.2,tags:['low_cal']},
-  {id:'F13',name:'牛油果',cat:'油脂',img:FI.salad,kcal:160,p:2,c:8.5,f:14.7,price:6,tags:['healthy_fat']},
-  {id:'F14',name:'蓝莓',cat:'水果',img:FI.fruit,kcal:57,p:0.7,c:14.5,f:0.3,price:6,tags:['low_cal']},
-  {id:'F15',name:'香蕉',cat:'水果',img:FI.fruit,kcal:89,p:1.1,c:22.8,f:0.3,price:1.2,tags:['high_gi']},
-  {id:'F16',name:'牛奶',cat:'饮品',img:FI.egg,kcal:61,p:3.2,c:4.8,f:3.3,price:1.2,tags:['animal','dairy']},
-  {id:'F17',name:'橄榄油',cat:'油脂',img:FI.salad,kcal:884,p:0,c:0,f:100,price:6,tags:['healthy_fat']}
+  {id:'F01',name:'燕麦片',cat:'主食',img:FI.oat,kcal:389,p:16.9,c:66,f:6.9,price:1.2,tags:['wholegrain','low_gi','high_fiber','low_sodium','low_purine']},
+  {id:'F02',name:'全麦面包',cat:'主食',img:FI.grain,kcal:247,p:13,c:41,f:4.2,price:2.5,tags:['wholegrain','high_fiber','low_sodium']},
+  {id:'F03',name:'糙米饭',cat:'主食',img:FI.grain,kcal:111,p:2.6,c:23,f:0.9,price:0.8,tags:['wholegrain','low_gi','high_fiber','low_sodium','low_purine']},
+  {id:'F04',name:'红薯',cat:'主食',img:FI.salad,kcal:86,p:1.6,c:20,f:0.1,price:0.6,tags:['low_fat','low_sodium','high_gi','low_purine']},
+  {id:'F05',name:'藜麦',cat:'主食',img:FI.grain,kcal:120,p:4.4,c:21.3,f:1.9,price:3.0,tags:['wholegrain','high_protein','low_gi','high_fiber','low_purine']},
+  {id:'F06',name:'鸡胸肉',cat:'蛋白',img:FI.chicken,kcal:165,p:31,c:0,f:3.6,price:3.5,tags:['high_protein','low_fat','low_sodium','low_purine']},
+  {id:'F07',name:'鸡蛋',cat:'蛋白',img:FI.egg,kcal:143,p:12.6,c:0.7,f:9.5,price:1.8,tags:['high_protein','low_sodium','low_purine']},
+  {id:'F08',name:'三文鱼',cat:'蛋白',img:FI.fish,kcal:208,p:20,c:0,f:13,price:12,tags:['high_protein','omega3','high_purine','animal']},
+  {id:'F09',name:'虾仁',cat:'蛋白',img:FI.salad,kcal:99,p:24,c:0.2,f:0.3,price:8,tags:['high_protein','low_fat','high_purine','animal']},
+  {id:'F10',name:'北豆腐',cat:'蛋白',img:FI.salad,kcal:76,p:8,c:1.9,f:4.8,price:0.8,tags:['high_protein','vegetarian','low_sodium','low_purine','low_gi']},
+  {id:'F11',name:'西兰花',cat:'蔬菜',img:FI.veg,kcal:34,p:2.8,c:7,f:0.4,price:1.5,tags:['low_cal','high_fiber','low_sodium','low_purine','low_gi']},
+  {id:'F12',name:'菠菜',cat:'蔬菜',img:FI.salad,kcal:23,p:2.9,c:3.6,f:0.4,price:1.2,tags:['low_cal','high_fiber','low_sodium','low_purine','low_gi']},
+  {id:'F13',name:'牛油果',cat:'油脂',img:FI.salad,kcal:160,p:2,c:8.5,f:14.7,price:6,tags:['healthy_fat','high_fiber','low_sodium','low_gi']},
+  {id:'F14',name:'蓝莓',cat:'水果',img:FI.fruit,kcal:57,p:0.7,c:14.5,f:0.3,price:6,tags:['low_cal','low_gi','high_fiber','antioxidant']},
+  {id:'F15',name:'香蕉',cat:'水果',img:FI.fruit,kcal:89,p:1.1,c:22.8,f:0.3,price:1.2,tags:['high_gi','low_sodium','high_purine']},
+  {id:'F16',name:'牛奶',cat:'饮品',img:FI.egg,kcal:61,p:3.2,c:4.8,f:3.3,price:1.2,tags:['animal','dairy','low_purine']},
+  {id:'F17',name:'橄榄油',cat:'油脂',img:FI.salad,kcal:884,p:0,c:0,f:100,price:6,tags:['healthy_fat','low_sodium','low_purine']}
 ];
 const FM=Object.fromEntries(FOODS.map(f=>[f.id,f]));
 /* 暴露给 AI 方案定制模块使用 */
@@ -75,11 +75,47 @@ function excluded(f,ex){
   if(f.tags.includes('high_gi')&&ex.includes('high_gi'))return true;
   return false;
 }
-function buildMeal(type,kcal,ex){
+/* 按约束给候选食材打分：疾病/目标真正影响食材选择 */
+function foodScore(f,ex,p){
+  let s=0;
+  if(p.goal==='cut'){
+    if(f.tags.includes('low_fat'))s+=3;
+    if(f.tags.includes('high_protein'))s+=2;
+    if(f.tags.includes('low_cal'))s+=2;
+  }else if(p.goal==='gain'){
+    if(f.tags.includes('high_protein'))s+=3;
+    if(f.kcal>=150)s+=2;
+  }else{
+    if(f.tags.includes('wholegrain'))s+=1;
+  }
+  if(p.conditions.includes('高血压')){
+    if(f.tags.includes('low_sodium'))s+=4;
+    if(f.tags.includes('high_fiber'))s+=2;
+  }
+  if(p.conditions.includes('糖尿病')){
+    if(f.tags.includes('low_gi'))s+=5;
+    if(f.tags.includes('high_gi'))s-=5;
+  }
+  if(p.conditions.includes('痛风')){
+    if(f.tags.includes('low_purine'))s+=5;
+    if(f.tags.includes('high_purine'))s-=6;
+  }
+  if(p.conditions.includes('清淡')||p.conditions.includes('少油')){
+    if(f.tags.includes('low_fat'))s+=2;
+  }
+  return s;
+}
+let planSeed=0; /* 换一换时轮转同分食材 */
+function buildMeal(type,kcal,ex,p){
   const items=[];
-  TEMPLATES[type].forEach(slot=>{
-    const f=FM[slot.picks.find(id=>!excluded(FM[id],ex))];
-    if(!f)return;
+  TEMPLATES[type].forEach((slot,si)=>{
+    const avail=slot.picks.map(id=>FM[id]).filter(f=>f&&!excluded(f,ex));
+    if(!avail.length)return;
+    const ranked=avail.map(x=>({x,sc:foodScore(x,ex,p)})).sort((a,b)=>b.sc-a.sc);
+    const top=ranked[0].sc;
+    const tied=ranked.filter(r=>r.sc===top);
+    /* 同分候选按种子轮转，换一换时食材也会变化 */
+    const f=tied[(planSeed+si)%tied.length].x;
     let g=Math.round(kcal*slot.ratio/(f.kcal/100)/5)*5;
     const lim={'主食':[60,220],'蛋白':[80,220],'蔬菜':[100,300],'油脂':[5,25],'水果':[80,220],'饮品':[100,300]}[slot.cat]||[50,300];
     g=clamp(g,lim[0],lim[1]);
@@ -95,7 +131,7 @@ function generatePlan(){
   const meals=MEAL_META.map((m,i)=>{
     const ratio=[.30,.40,.30][i];
     const k=Math.round(target*ratio);
-    return {...m,...buildMeal(m.key,k,ex),targetKcal:k};
+    return {...m,...buildMeal(m.key,k,ex,p),targetKcal:k};
   });
   S.plan={bmr,tdee,target,meals};
   return S.plan;
@@ -157,7 +193,7 @@ function renderCoach(){
 }
 
 /* ---------- 交互 ---------- */
-$('refreshBtn').addEventListener('click',()=>{generatePlan();S.checked={};S.reviewed=false;renderMeals();renderOverview();renderCoach();showPlanTrace('refresh');toast('✓ 已为你换新一套方案');});
+$('refreshBtn').addEventListener('click',()=>{planSeed++;generatePlan();S.checked={};S.reviewed=false;renderMeals();renderOverview();renderCoach();showPlanTrace('refresh');toast('✓ 已为你换新一套方案');});
 $('mealList').addEventListener('click',e=>{
   const chk=e.target.closest('[data-check]');const det=e.target.closest('[data-detail]');
   if(chk){const k=chk.dataset.check;S.checked[k]=!S.checked[k];renderMeals();renderOverview();toast(S.checked[k]?'✓ 打卡成功，继续加油！':'已取消打卡');}
@@ -205,8 +241,8 @@ async function generateTip(){
 let avReady=false;
 function initAgentView(){
   if(avReady||!window.AgentView)return; avReady=true;
-  AgentView.init('health','营养规划 Agent','约束编译 · 确定性计算 · 增量重规划');
-  AgentView.render(`
+  window.AgentView.init('health','营养规划 Agent','约束编译 · 确定性计算 · 增量重规划');
+  window.AgentView.render(`
     <div class="av-section">
       <div class="av-sec-title">Agent 能力总览 <span class="av-badge">系统就绪</span></div>
       <div class="av-card">
@@ -255,11 +291,11 @@ function showPlanTrace(reason){
     {icon:'⑦',name:'教练审核链路',desc:'AI 出草案 → 教练确认后推送',chips:[{t:'RBAC',cls:'a'}]},
     {icon:'⑧',name:'状态同步',desc:'按数据版本号轮询，后台改动秒级生效',chips:[{t:'版本号 v'+(++syncVer),cls:'hl'}]}
   ];
-  AgentView.runFlow(steps);
+  window.AgentView.runFlow(steps);
 
   /* 2) 约束编译产物 */
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">约束编译结果 <span class="av-badge">LLM + 规则引擎</span></div>
       ${hard.map(c=>`<div class="av-constraint"><span class="t hard">HARD</span><div><b>${esc(c[0])}</b><p>${esc(c[1])} · action: ${c[2]}</p></div></div>`).join('')}
       ${soft.map(c=>`<div class="av-constraint"><span class="t soft">SOFT</span><div><b>${esc(c[0])}</b><p>${esc(c[1])} · action: ${c[2]}</p></div></div>`).join('')}
@@ -274,7 +310,7 @@ function showPlanTrace(reason){
 
   /* 3) 确定性计算链 */
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">确定性计算链路 <span class="av-badge">数字不可臆造</span></div>
       <div class="av-chain">
         <div class="av-chain-step"><div class="cs-top"><span class="cs-name">① 基础代谢 BMR</span><span class="cs-val">${plan.bmr} kcal</span></div><div class="cs-formula">Mifflin-St Jeor: 10×${p.weight} + 6.25×${p.height} − 5×${p.age} ${p.gender==='male'?'+ 5':'− 161'}</div></div>
@@ -288,7 +324,7 @@ function showPlanTrace(reason){
 
   /* 4) 拦截 + 账本 */
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">安全校验与增量能力 <span class="av-badge">可信交付</span></div>
       <div class="av-block"><b>⊘ 硬约束拦截演示</b><p>若食材命中「花生过敏」，引擎拦截重生成，替换为橄榄油后重新推导全部数字，保证付费方案专业可信。</p></div>
       <div class="av-log" style="margin-top:10px"><div class="al-top"><b>增量重规划 · 14:20</b><span>v${syncVer}</span></div><p>冻结早餐/午餐，按当前时段扣减当日预算，仅重排晚餐；三类触发源（采纳扣减/食材余量/自定义入库）统一汇入引擎，支持撤销回滚。</p></div>
@@ -320,7 +356,7 @@ window.applyPlannerPlan=function(p,cr,meals){
 /* ---------- 选品/定制 Agent 工作流（健康） ---------- */
 window.showPlannerTrace=function(p,cr){
   if(!window.AgentView||!avReady)return;
-  AgentView.runFlow([
+  window.AgentView.runFlow([
     {icon:'①',name:'需求解析 Agent',desc:'从自然语言抽取疾病/过敏/目标/预算',chips:[{t:'疾病: '+(p.diseases.join('/')||'无'),cls:'a'},{t:'过敏: '+(p.allergies.join('/')||'无'),cls:'a'},{t:'目标: '+(p.goal==='cut'?'减脂':p.goal==='gain'?'增肌':'维持'),cls:'g'}]},
     {icon:'②',name:'约束编译',desc:'自然语言 → 硬约束 / 软约束',chips:[{t:hardCount(p)+' 条 HARD',cls:'a'},{t:'预算 ¥'+p.budget,cls:'g'}]},
     {icon:'③',name:'食物库过滤',desc:'400+ 食材按 100g 口径 + 过敏原排除',chips:[{t:'已排除 '+p.allergies.length+' 类',cls:'g'}]},
@@ -329,7 +365,7 @@ window.showPlannerTrace=function(p,cr){
     {icon:'⑥',name:'方案生成',desc:'三餐 + 运动 + 食材清单 + 营养分析',chips:[{t:'完整参考方案',cls:'hl'}]}
   ]);
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">需求 → 约束 编译产物 <span class="av-badge">LLM + 规则引擎</span></div>
       <div class="av-code">{
   <span class="k">"hard"</span>: [${p.diseases.concat(p.allergies).map(x=>`<span class="v">"${esc(x)}"</span>`).join(', ')||'<span class="v">"none"</span>'}],
