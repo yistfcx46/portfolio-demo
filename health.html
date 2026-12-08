@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>健康管家 · 你的专属健康伙伴</title>
 <link rel="stylesheet" href="assets/healthapp.css">
+<link rel="stylesheet" href="assets/planner.css">
 <link rel="stylesheet" href="assets/agent-view.css">
 </head>
 <body>
@@ -24,11 +25,31 @@
 <!-- 主体 -->
 <main class="app-main">
 
+  <!-- AI 定制方案入口 -->
+  <div class="ai-planner-hero">
+    <div class="aph-left">
+      <div class="aph-badge">✦ AI 方案定制 · 全新上线</div>
+      <h1>说出你的健康状况<br><span>AI 为你生成一整套参考方案</span></h1>
+      <p>像和营养师聊天一样描述你的情况——疾病、过敏、目标、预算，AI 会把需求编译成约束，生成包含三餐、运动、食材清单和营养分析的完整方案。</p>
+      <button class="aph-btn" id="plannerHeroBtn">✦ 定制我的方案 <span>→</span></button>
+      <div class="aph-example">试试：「我有高血压，花生过敏，想减脂，每天预算80元」</div>
+    </div>
+    <div class="aph-right">
+      <div class="aph-phases">
+        <div class="aph-phase"><span>1</span><b>说出需求</b><small>自然语言描述</small></div>
+        <div class="aph-arrow">→</div>
+        <div class="aph-phase"><span>2</span><b>AI 编译</b><small>硬/软约束</small></div>
+        <div class="aph-arrow">→</div>
+        <div class="aph-phase"><span>3</span><b>生成方案</b><small>三餐+运动+清单</small></div>
+      </div>
+    </div>
+  </div>
+
   <!-- 问候 -->
   <div class="greeting">
     <div>
-      <h1>早上好，林小满 <span class="wave">☀️</span></h1>
-      <p>今天也要好好照顾自己哦，你已经在变更好的路上了 💪</p>
+      <h1>今日健康概览 <span class="wave">☀️</span></h1>
+      <p>这是根据你的健康档案生成的每日方案，可以随时调整 💪</p>
     </div>
     <button class="profile-edit" id="profileEdit">编辑健康档案</button>
   </div>
@@ -83,6 +104,38 @@
   <button><span>👤</span>我的</button>
 </nav>
 
+<!-- AI 方案定制（全屏对话式） -->
+<div class="planner-overlay" id="plannerOverlay"></div>
+<div class="planner-modal" id="plannerModal">
+  <div class="pl-head">
+    <div class="pl-head-left">
+      <div class="pl-logo">✚</div>
+      <div><b>AI 方案定制</b><span>描述你的需求，生成一整套健康参考方案</span></div>
+    </div>
+    <button class="pl-close" id="plannerClose">×</button>
+  </div>
+  <div class="pl-body" id="plannerBody">
+    <div class="pl-welcome">
+      <div class="pl-welcome-icon">✚</div>
+      <h3>你好，我是你的健康方案助手</h3>
+      <p>告诉我你的身体状况和目标——年龄、疾病、过敏、活动量、预算，我会把需求编译成约束，为你生成一套包含每日三餐、运动安排、食材清单和营养分析的完整参考方案。</p>
+      <div class="pl-quick-grid">
+        <button data-q="我有高血压，花生过敏，想减脂，每天预算80元">高血压 · 过敏 · 减脂</button>
+        <button data-q="我28岁女生，久坐办公室，想维持健康，预算100元">久坐 · 维持健康</button>
+        <button data-q="我想增肌，对乳糖不耐，预算每天120元">增肌 · 乳糖不耐</button>
+        <button data-q="我有糖尿病，想控制血糖，饮食要清淡">糖尿病 · 控糖</button>
+      </div>
+    </div>
+  </div>
+  <div class="pl-input-area">
+    <div class="pl-input-wrap">
+      <textarea id="plannerInput" rows="1" placeholder="例如：我35岁，高血压，对花生过敏，平时久坐，想减脂，每天预算80…"></textarea>
+      <button class="pl-send" id="plannerSend">生成方案 ✦</button>
+    </div>
+    <div class="pl-tip">AI 会把自然语言编译为硬约束/软约束，日需量走确定性计算 · 方案仅供参考</div>
+  </div>
+</div>
+
 <!-- 教练工作台抽屉 -->
 <div class="drawer-overlay" id="coachOverlay"></div>
 <aside class="coach-drawer" id="coachDrawer">
@@ -98,6 +151,7 @@
 <script src="assets/config.js"></script>
 <script src="assets/llm.js"></script>
 <script src="assets/agent-view.js"></script>
+<script src="assets/planner.js"></script>
 <script src="assets/healthapp.js"></script>
 </body>
 </html>
