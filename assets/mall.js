@@ -251,9 +251,9 @@ const INTENT_NAME={price:'价格咨询',spec:'规格比价',ingredient:'成分�
 let avReady=false;
 function initAgentView(){
   if(avReady||!window.AgentView)return; avReady=true;
-  AgentView.init('ecommerce','智能客服 Agent','LangGraph · RAG 混合检索 · 图数据库');
+  window.AgentView.init('ecommerce','智能客服 Agent','LangGraph · RAG 混合检索 · 图数据库');
   /* 默认展示静态能力总览 */
-  AgentView.render(`
+  window.AgentView.render(`
     <div class="av-section">
       <div class="av-sec-title">Agent 能力总览 <span class="av-badge">系统就绪</span></div>
       <div class="av-card">
@@ -297,14 +297,14 @@ function showAgentTrace(intent,q){
     {icon:'⑦',name:'Neo4j 多跳检索',desc:isPolicy?'沿「商品→售后政策→条款版本」多跳':'沿「商品→品牌→成分→适用肤质」多跳',chips:[{t:'2-hop',cls:'a'}]},
     {icon:'⑧',name:'置信度路由',desc:isFallback?'低于阈值 / 敏感意图 → 转人工兜底':isWrite?'写操作 → 前置二次确认':'置信度达标 → 生成回答',chips:[{t:isFallback?'HANDOFF':isWrite?'CONFIRM':'ANSWER',cls:isFallback?'a':'g'}]}
   ];
-  AgentView.runFlow(steps);
+  window.AgentView.runFlow(steps);
 
   /* 2) 检索打分 */
   const docs=isOrder?[['SO20261208001','订单',92],['POL-007','政策',61],['SKU-1001','商品',34]]
     :isPolicy?[['POL-001','政策',95],['POL-003','政策',87],['POL-002','政策',72]]
     :[[p.id,'商品',93],['POL-008','政策',58],['SKU-1003','商品',41]];
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">混合检索打分 <span class="av-badge">召回溯源</span></div>
       <div class="av-card">
         ${docs.map((d,i)=>`<div class="av-kv"><span>${i+1}. ${d[0]} · ${d[1]}</span><b style="color:${i===0?'#34d399':'#94a3b8'}">${d[2]}</b></div>`).join('')}
@@ -319,7 +319,7 @@ function showAgentTrace(intent,q){
 
   /* 3) 知识图谱多跳 */
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">Neo4j 知识图谱 <span class="av-badge">多跳查询</span></div>
       <svg class="av-graph" viewBox="0 0 440 190">
         <line class="edge hot" x1="220" y1="95" x2="95" y2="45"/>
@@ -339,7 +339,7 @@ function showAgentTrace(intent,q){
 
   /* 4) 路由决策 */
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">路由决策 <span class="av-badge">置信度 ${confidence.toFixed(2)}</span></div>
       ${isFallback?`<div class="av-block"><b>⊘ 低置信 / 敏感意图 → 转人工兜底</b><p>携带上下文槽位、单据信息与引用条款转接人工，避免客服重复问询。</p></div>`
       :isWrite?`<div class="av-card"><div class="av-card-head"><b>写操作前置二次确认</b><span>STATE: CONFIRM</span></div><div class="av-kv"><span>动作</span><b>下单 / 退换</b></div><div class="av-kv"><span>策略</span><b>确认后落库</b></div><div style="font-size:10px;color:#94a3b8;margin-top:8px">订单变更类写操作不直接执行，需用户在主界面二次确认。</div></div>`
@@ -352,7 +352,7 @@ function showAgentTrace(intent,q){
 window.showAdvisorTrace = function(p, q){
   if(!window.AgentView||!avReady)return;
   const cand = Advisor.compose(p);
-  AgentView.runFlow([
+  window.AgentView.runFlow([
     {icon:'①',name:'需求解析 Agent',desc:'从自然语言中抽取肤质/诉求/预算/场景',chips:[{t:'肤质: '+p.skin,cls:'hl'},{t:'诉求: '+p.concerns.join('/'),cls:'g'},{t:'预算: ¥'+p.budget,cls:'a'}]},
     {icon:'②',name:'用户画像构建',desc:'归一化口语描述为标准选品槽位',chips:[{t:p.gift?'送礼场景':'自用场景',cls:''}]},
     {icon:'③',name:'知识库候选召回',desc:'商品标签 + 功效成分语义匹配',chips:[{t:'6 SPU 候选',cls:''}]},
@@ -361,7 +361,7 @@ window.showAdvisorTrace = function(p, q){
     {icon:'⑥',name:'方案生成 + 理由',desc:'输出搭配清单、推荐理由与使用顺序',chips:[{t:'附出处 · 可一键加购',cls:'hl'}]}
   ]);
   setTimeout(()=>{
-    AgentView.append(`<div class="av-section">
+    window.AgentView.append(`<div class="av-section">
       <div class="av-sec-title">需求 → 方案 映射 <span class="av-badge">语义理解</span></div>
       <div class="av-code">{
   <span class="k">"skin"</span>: <span class="v">"${p.skin}"</span>,
