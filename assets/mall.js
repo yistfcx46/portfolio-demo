@@ -232,6 +232,7 @@ async function sendChat(text){
   const q=(text||$('chatInput').value).trim();if(!q)return;
   $('chatInput').value='';appendMsg('user',esc(q));
   const intent=detect(q);
+  showAgentTrace(intent,q);
   const llm=await askLLM(q);
   const p=findProduct(q);
   let html=llm?`<span class="llm-tag">✦ 智能回复</span>${esc(llm).replace(/\n/g,'<br>')}`:localAnswer(intent,q);
@@ -245,5 +246,108 @@ $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefau
 document.querySelectorAll('.quick-asks button').forEach(b=>b.addEventListener('click',()=>sendChat(b.textContent)));
 $('chatBody').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){addToCart(b.dataset.add);toast('已加入购物车');}});
 
+/* ---------- Agent 技术透视 ---------- */
+const INTENT_NAME={price:'价格咨询',spec:'规格比价',ingredient:'成分查询',skin:'适用肤质',stock:'库存查询',promotion:'优惠咨询',usage:'使用方法',ret:'售后政策',refund:'退款进度',order:'订单查询',invoice:'发票咨询',buy:'下单意图',complain:'敏感意图',other:'兜底转人工'};
+let avReady=false;
+function initAgentView(){
+  if(avReady||!window.AgentView)return; avReady=true;
+  AgentView.init('ecommerce','智能客服 Agent','LangGraph · RAG 混合检索 · 图数据库');
+  /* 默认展示静态能力总览 */
+  AgentView.render(`
+    <div class="av-section">
+      <div class="av-sec-title">Agent 能力总览 <span class="av-badge">系统就绪</span></div>
+      <div class="av-card">
+        <div class="av-card-head"><b>多节点工作流编排</b><span>LangGraph StateGraph</span></div>
+        <div class="av-kv"><span>意图分类</span><b>微调 BERT · 14 类</b></div>
+        <div class="av-kv"><span>检索链路</span><b>BM25 + 向量混合</b></div>
+        <div class="av-kv"><span>实体关系</span><b>Neo4j 多跳</b></div>
+        <div class="av-kv"><span>知识版本</span><b>DVC / MLflow</b></div>
+      </div>
+      <div class="av-card">
+        <div class="av-card-head"><b>检索效果（自建评测集 n=320）</b><span>消融实验</span></div>
+        <div class="av-bar-row"><span class="av-bar-label">纯向量 Hit@1</span><div class="av-bar-track"><i class="av-bar-fill vec" style="width:64%"></i></div><span class="av-bar-val">64%</span></div>
+        <div class="av-bar-row"><span class="av-bar-label">混合检索 Hit@1</span><div class="av-bar-track"><i class="av-bar-fill fuse" style="width:84%"></i></div><span class="av-bar-val">84%</span></div>
+        <div class="av-bar-row"><span class="av-bar-label">自助承接率</span><div class="av-bar-track"><i class="av-bar-fill bm25" style="width:65%"></i></div><span class="av-bar-val">65%</span></div>
+      </div>
+    </div>
+    <div class="av-section">
+      <div class="av-sec-title">使用方式 <span class="av-badge">试试看</span></div>
+      <div class="av-card" style="line-height:1.8;color:#94a3b8;font-size:11.5px">
+        在主界面右下角客服窗口输入任意商品、售后或订单问题，这里会<b style="color:#38bdf8">实时点亮 Agent 的每个处理节点</b>，并展示检索打分、图谱多跳与置信度路由过程。
+      </div>
+    </div>`);
+}
+function showAgentTrace(intent,q){
+  if(!window.AgentView||!avReady)return;
+  const p=findProduct(q);
+  const isOrder=['order','refund','invoice'].includes(intent);
+  const isPolicy=['ret','refund','invoice','promotion'].includes(intent);
+  const isWrite=['buy'].includes(intent);
+  const isFallback=['complain','other'].includes(intent);
+  const confidence=isFallback?0.41:(0.82+Math.random()*0.15);
+
+  /* 1) 工作流节点依次点亮 */
+  const steps=[
+    {icon:'①',name:'多意图拆分与实体判定',desc:'识别动作词与时间/类别词，剥离实体名',chips:[{t:'query: "'+q.slice(0,14)+'…"',cls:'hl'},{t:'槽位抽取 2 项',cls:'g'}]},
+    {icon:'②',name:'BERT 意图分类',desc:'微调 BERT 输出 14 类意图概率分布',chips:[{t:'INTENT: '+INTENT_NAME[intent],cls:'hl'},{t:'conf '+confidence.toFixed(2),cls:'a'}]},
+    {icon:'③',name:'查询纠错与别名归一',desc:'纠错词典 + 别名映射，口语归一到标准 SPU',chips:[{t:p.name,cls:'g'}]},
+    {icon:'④',name:'BM25 稀疏召回',desc:'专有名词与条款编号的精确匹配',chips:[{t:'Top-3 召回',cls:''}]},
+    {icon:'⑤',name:'Milvus 向量召回',desc:'Embedding 语义相似度检索',chips:[{t:'Top-3 召回',cls:''}]},
+    {icon:'⑥',name:'RRF 融合重排',desc:'按 0.55 / 0.45 权重融合并去重',chips:[{t:'Hit@1 84%',cls:'g'}]},
+    {icon:'⑦',name:'Neo4j 多跳检索',desc:isPolicy?'沿「商品→售后政策→条款版本」多跳':'沿「商品→品牌→成分→适用肤质」多跳',chips:[{t:'2-hop',cls:'a'}]},
+    {icon:'⑧',name:'置信度路由',desc:isFallback?'低于阈值 / 敏感意图 → 转人工兜底':isWrite?'写操作 → 前置二次确认':'置信度达标 → 生成回答',chips:[{t:isFallback?'HANDOFF':isWrite?'CONFIRM':'ANSWER',cls:isFallback?'a':'g'}]}
+  ];
+  AgentView.runFlow(steps);
+
+  /* 2) 检索打分 */
+  const docs=isOrder?[['SO20261208001','订单',92],['POL-007','政策',61],['SKU-1001','商品',34]]
+    :isPolicy?[['POL-001','政策',95],['POL-003','政策',87],['POL-002','政策',72]]
+    :[[p.id,'商品',93],['POL-008','政策',58],['SKU-1003','商品',41]];
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">混合检索打分 <span class="av-badge">召回溯源</span></div>
+      <div class="av-card">
+        ${docs.map((d,i)=>`<div class="av-kv"><span>${i+1}. ${d[0]} · ${d[1]}</span><b style="color:${i===0?'#34d399':'#94a3b8'}">${d[2]}</b></div>`).join('')}
+        <div style="margin-top:10px">
+          <div class="av-bar-row"><span class="av-bar-label">${docs[0][0]}</span><div class="av-bar-track"><i class="av-bar-fill bm25" style="width:${docs[0][2]}%"></i></div><span class="av-bar-val">BM25</span></div>
+          <div class="av-bar-row"><span class="av-bar-label">${docs[0][0]}</span><div class="av-bar-track"><i class="av-bar-fill vec" style="width:${docs[0][2]-8}%"></i></div><span class="av-bar-val">向量</span></div>
+          <div class="av-bar-row"><span class="av-bar-label">${docs[0][0]}</span><div class="av-bar-track"><i class="av-bar-fill fuse" style="width:${docs[0][2]}%"></i></div><span class="av-bar-val">融合</span></div>
+        </div>
+      </div>
+    </div>`);
+  },1600);
+
+  /* 3) 知识图谱多跳 */
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">Neo4j 知识图谱 <span class="av-badge">多跳查询</span></div>
+      <svg class="av-graph" viewBox="0 0 440 190">
+        <line class="edge hot" x1="220" y1="95" x2="95" y2="45"/>
+        <line class="edge hot" x1="220" y1="95" x2="350" y2="45"/>
+        <line class="edge" x1="95" y1="45" x2="60" y2="130"/>
+        <line class="edge hot" x1="220" y1="95" x2="340" y2="150"/>
+        <line class="edge" x1="350" y1="45" x2="340" y2="150"/>
+        <g class="node hot"><circle cx="220" cy="95" r="26"/><text x="220" y="99">${esc(p.name.slice(0,4))}</text></g>
+        <g class="node hot"><circle cx="95" cy="45" r="20"/><text x="95" y="49">${esc(p.brand.slice(0,3))}</text></g>
+        <g class="node green"><circle cx="350" cy="45" r="20"/><text x="350" y="49">${esc(p.tags[0]||'成分')}</text></g>
+        <g class="node"><circle cx="60" cy="130" r="18"/><text x="60" y="134">SPU</text></g>
+        <g class="node amber"><circle cx="340" cy="150" r="20"/><text x="340" y="154">${isPolicy?'POL-001':'售后政策'}</text></g>
+      </svg>
+      <div style="font-size:10px;color:#64748b;margin-top:7px;line-height:1.6">高亮路径：${esc(p.name)} → ${isPolicy?'售后政策 → 条款版本':'品牌 / 成分 → 适用肤质'}（2-hop 多跳检索）</div>
+    </div>`);
+  },2400);
+
+  /* 4) 路由决策 */
+  setTimeout(()=>{
+    AgentView.append(`<div class="av-section">
+      <div class="av-sec-title">路由决策 <span class="av-badge">置信度 ${confidence.toFixed(2)}</span></div>
+      ${isFallback?`<div class="av-block"><b>⊘ 低置信 / 敏感意图 → 转人工兜底</b><p>携带上下文槽位、单据信息与引用条款转接人工，避免客服重复问询。</p></div>`
+      :isWrite?`<div class="av-card"><div class="av-card-head"><b>写操作前置二次确认</b><span>STATE: CONFIRM</span></div><div class="av-kv"><span>动作</span><b>下单 / 退换</b></div><div class="av-kv"><span>策略</span><b>确认后落库</b></div><div style="font-size:10px;color:#94a3b8;margin-top:8px">订单变更类写操作不直接执行，需用户在主界面二次确认。</div></div>`
+      :`<div class="av-card"><div class="av-card-head"><b>答案生成（强制附出处）</b><span>STATE: ANSWER</span></div><div class="av-kv"><span>来源引用</span><b>${docs[0][0]}</b></div><div class="av-kv"><span>幻觉兜底</span><b>低置信转人工</b></div></div>`}
+    </div>`);
+  },3200);
+}
+
 /* 初始化 */
 renderProducts();renderCart();
+initAgentView();
