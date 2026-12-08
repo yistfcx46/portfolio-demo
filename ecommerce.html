@@ -40,10 +40,14 @@
 <section class="hero-banner">
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="hero-tag">NEW ARRIVAL · 2026 秋冬</span>
-      <h1>焕新肌肤<br>遇见更好的自己</h1>
-      <p>会员专享 · 全场满 300 减 50，满 600 减 120</p>
-      <button class="hero-btn" id="heroBtn">立即选购 <span>→</span></button>
+      <span class="hero-tag">✦ AI 智能选品 · 2026 全新上线</span>
+      <h1>说出你的肌肤困扰<br><span style="background:linear-gradient(100deg,#e11d48,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent">AI 为你搭配整套方案</span></h1>
+      <p>不用再逐件挑选——描述肤质、诉求和预算，AI 顾问即刻生成一套从洁面到防晒的完整搭配，并说明为什么这样配。</p>
+      <div class="hero-actions">
+        <button class="hero-btn" id="advisorHeroBtn">✦ 让 AI 帮我选 <span>→</span></button>
+        <button class="hero-btn-secondary" id="heroBtn">先逛逛商品</button>
+      </div>
+      <div class="hero-example">试试这样说：「我是油皮，想抗老提亮，预算 1500 左右」</div>
     </div>
     <div class="hero-visual">
       <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000&q=85" alt="美妆产品">
@@ -83,6 +87,38 @@
 </section>
 
 <footer class="mall-footer">妆颜 COSMETICS · 让美更简单 · 会员热線 400-800-2026</footer>
+
+<!-- AI 选品顾问（全屏对话式） -->
+<div class="advisor-overlay" id="advisorOverlay"></div>
+<div class="advisor-modal" id="advisorModal">
+  <div class="adv-head">
+    <div class="adv-head-left">
+      <div class="adv-logo">✦</div>
+      <div><b>AI 选品顾问</b><span>描述你的需求，为你搭配整套护肤方案</span></div>
+    </div>
+    <button class="adv-close" id="advisorClose">×</button>
+  </div>
+  <div class="adv-body" id="advisorBody">
+    <div class="adv-welcome">
+      <div class="adv-welcome-icon">✦</div>
+      <h3>你好，我是你的专属选品顾问</h3>
+      <p>像和朋友聊天一样告诉我你的情况——肤质、想解决的问题、预算、送礼还是自用，我会为你搭配一整套方案，并解释每一件为什么适合你。</p>
+      <div class="adv-quick-grid">
+        <button data-q="我是油皮，毛孔粗大，想控油提亮，预算1500左右">油皮 · 控油提亮</button>
+        <button data-q="我快30了，想抗初老，皮肤有点干，预算2000">干皮 · 抗初老</button>
+        <button data-q="想送妈妈一套护肤品，她敏感肌，要温和修护的">送礼 · 敏感肌</button>
+        <button data-q="经常通勤晒太阳，想要一套日常防晒和基础护肤">通勤 · 日常防晒</button>
+      </div>
+    </div>
+  </div>
+  <div class="adv-input-area">
+    <div class="adv-input-wrap">
+      <textarea id="advisorInput" rows="1" placeholder="例如：我是混合皮，T区油两颊干，想要抗老+保湿，预算1000…"></textarea>
+      <button class="adv-send" id="advisorSend">生成方案 ✦</button>
+    </div>
+    <div class="adv-tip">AI 会综合肤质、诉求、预算与场景，搭配一套完整方案 · 答案基于商品知识库，可查看推荐理由</div>
+  </div>
+</div>
 
 <!-- 悬浮客服 -->
 <div class="chat-widget">
@@ -142,6 +178,7 @@
 <script src="assets/config.js"></script>
 <script src="assets/llm.js"></script>
 <script src="assets/agent-view.js"></script>
+<script src="assets/advisor.js"></script>
 <script src="assets/mall.js"></script>
 </body>
 </html>
